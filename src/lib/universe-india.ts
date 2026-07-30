@@ -135,7 +135,7 @@ export const INDIA_STOCKS: StockMeta[] = [
   nse("KOTAKBANK", "Kotak Mahindra Bank", "Financials"),
   nse("LTF", "L&T Finance", "Financials"),
   nse("LICHSGFIN", "LIC Housing Finance", "Financials"),
-  nse("LTM", "LTIMindtree", "Technology"),
+  nse("LTM", "LTM (Mindtree)", "Technology"),
   nse("LT", "Larsen & Toubro", "Industrials"),
   nse("LAURUSLABS", "Laurus Labs", "Healthcare"),
   nse("LICI", "LIC", "Financials"),
