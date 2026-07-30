@@ -21,6 +21,7 @@ export function SegmentBoard({ segments }: { segments: SegmentPerformance[] }) {
             <div className="segment-meta">
               <div className="segment-title">
                 <strong>{seg.sector}</strong>
+                <span className="tag">{seg.market}</span>
                 {seg.etfSymbol && <span className="tag">{seg.etfSymbol}</span>}
               </div>
               <div className="segment-leaders">

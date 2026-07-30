@@ -1,3 +1,5 @@
+import { INDIA_STOCKS } from "./universe-india";
+
 export type SectorId =
   | "Technology"
   | "Healthcare"
@@ -10,107 +12,122 @@ export type SectorId =
   | "Materials"
   | "Real Estate";
 
+export type MarketId = "US" | "IN";
+
 export interface StockMeta {
   symbol: string;
   name: string;
   sector: SectorId;
+  market: MarketId;
+  /** Yahoo Finance ticker used for chart fetches */
+  yahooSymbol: string;
 }
 
-/** Liquid large/mid-cap universe spanning major US segments */
-export const STOCK_UNIVERSE: StockMeta[] = [
-  // Technology
-  { symbol: "AAPL", name: "Apple", sector: "Technology" },
-  { symbol: "MSFT", name: "Microsoft", sector: "Technology" },
-  { symbol: "NVDA", name: "NVIDIA", sector: "Technology" },
-  { symbol: "AVGO", name: "Broadcom", sector: "Technology" },
-  { symbol: "ORCL", name: "Oracle", sector: "Technology" },
-  { symbol: "CRM", name: "Salesforce", sector: "Technology" },
-  { symbol: "AMD", name: "AMD", sector: "Technology" },
-  { symbol: "ADBE", name: "Adobe", sector: "Technology" },
-  { symbol: "INTC", name: "Intel", sector: "Technology" },
-  { symbol: "CSCO", name: "Cisco", sector: "Technology" },
-  { symbol: "NOW", name: "ServiceNow", sector: "Technology" },
-  { symbol: "PLTR", name: "Palantir", sector: "Technology" },
-  // Healthcare
-  { symbol: "UNH", name: "UnitedHealth", sector: "Healthcare" },
-  { symbol: "JNJ", name: "Johnson & Johnson", sector: "Healthcare" },
-  { symbol: "LLY", name: "Eli Lilly", sector: "Healthcare" },
-  { symbol: "ABBV", name: "AbbVie", sector: "Healthcare" },
-  { symbol: "MRK", name: "Merck", sector: "Healthcare" },
-  { symbol: "PFE", name: "Pfizer", sector: "Healthcare" },
-  { symbol: "TMO", name: "Thermo Fisher", sector: "Healthcare" },
-  { symbol: "ISRG", name: "Intuitive Surgical", sector: "Healthcare" },
-  // Financials
-  { symbol: "JPM", name: "JPMorgan", sector: "Financials" },
-  { symbol: "V", name: "Visa", sector: "Financials" },
-  { symbol: "MA", name: "Mastercard", sector: "Financials" },
-  { symbol: "BAC", name: "Bank of America", sector: "Financials" },
-  { symbol: "GS", name: "Goldman Sachs", sector: "Financials" },
-  { symbol: "MS", name: "Morgan Stanley", sector: "Financials" },
-  { symbol: "BLK", name: "BlackRock", sector: "Financials" },
-  { symbol: "SCHW", name: "Charles Schwab", sector: "Financials" },
-  // Consumer
-  { symbol: "AMZN", name: "Amazon", sector: "Consumer" },
-  { symbol: "TSLA", name: "Tesla", sector: "Consumer" },
-  { symbol: "HD", name: "Home Depot", sector: "Consumer" },
-  { symbol: "MCD", name: "McDonald's", sector: "Consumer" },
-  { symbol: "NKE", name: "Nike", sector: "Consumer" },
-  { symbol: "SBUX", name: "Starbucks", sector: "Consumer" },
-  { symbol: "COST", name: "Costco", sector: "Consumer" },
-  { symbol: "WMT", name: "Walmart", sector: "Consumer" },
-  { symbol: "PG", name: "Procter & Gamble", sector: "Consumer" },
-  { symbol: "KO", name: "Coca-Cola", sector: "Consumer" },
-  // Energy
-  { symbol: "XOM", name: "Exxon Mobil", sector: "Energy" },
-  { symbol: "CVX", name: "Chevron", sector: "Energy" },
-  { symbol: "COP", name: "ConocoPhillips", sector: "Energy" },
-  { symbol: "SLB", name: "Schlumberger", sector: "Energy" },
-  { symbol: "EOG", name: "EOG Resources", sector: "Energy" },
-  // Industrials
-  { symbol: "CAT", name: "Caterpillar", sector: "Industrials" },
-  { symbol: "GE", name: "GE Aerospace", sector: "Industrials" },
-  { symbol: "HON", name: "Honeywell", sector: "Industrials" },
-  { symbol: "UPS", name: "UPS", sector: "Industrials" },
-  { symbol: "BA", name: "Boeing", sector: "Industrials" },
-  { symbol: "DE", name: "John Deere", sector: "Industrials" },
-  { symbol: "RTX", name: "RTX", sector: "Industrials" },
-  // Communication
-  { symbol: "GOOGL", name: "Alphabet", sector: "Communication" },
-  { symbol: "META", name: "Meta", sector: "Communication" },
-  { symbol: "NFLX", name: "Netflix", sector: "Communication" },
-  { symbol: "DIS", name: "Disney", sector: "Communication" },
-  { symbol: "CMCSA", name: "Comcast", sector: "Communication" },
-  { symbol: "TMUS", name: "T-Mobile", sector: "Communication" },
-  // Utilities
-  { symbol: "NEE", name: "NextEra Energy", sector: "Utilities" },
-  { symbol: "DUK", name: "Duke Energy", sector: "Utilities" },
-  { symbol: "SO", name: "Southern Co", sector: "Utilities" },
-  { symbol: "AEP", name: "American Electric", sector: "Utilities" },
-  // Materials
-  { symbol: "LIN", name: "Linde", sector: "Materials" },
-  { symbol: "APD", name: "Air Products", sector: "Materials" },
-  { symbol: "FCX", name: "Freeport-McMoRan", sector: "Materials" },
-  { symbol: "NEM", name: "Newmont", sector: "Materials" },
-  // Real Estate
-  { symbol: "AMT", name: "American Tower", sector: "Real Estate" },
-  { symbol: "PLD", name: "Prologis", sector: "Real Estate" },
-  { symbol: "EQIX", name: "Equinix", sector: "Real Estate" },
-  { symbol: "SPG", name: "Simon Property", sector: "Real Estate" },
+function us(symbol: string, name: string, sector: SectorId): StockMeta {
+  return { symbol, name, sector, market: "US", yahooSymbol: symbol };
+}
+
+/** Liquid large/mid-cap US universe */
+export const US_STOCKS: StockMeta[] = [
+  us("AAPL", "Apple", "Technology"),
+  us("MSFT", "Microsoft", "Technology"),
+  us("NVDA", "NVIDIA", "Technology"),
+  us("AVGO", "Broadcom", "Technology"),
+  us("ORCL", "Oracle", "Technology"),
+  us("CRM", "Salesforce", "Technology"),
+  us("AMD", "AMD", "Technology"),
+  us("ADBE", "Adobe", "Technology"),
+  us("INTC", "Intel", "Technology"),
+  us("CSCO", "Cisco", "Technology"),
+  us("NOW", "ServiceNow", "Technology"),
+  us("PLTR", "Palantir", "Technology"),
+  us("UNH", "UnitedHealth", "Healthcare"),
+  us("JNJ", "Johnson & Johnson", "Healthcare"),
+  us("LLY", "Eli Lilly", "Healthcare"),
+  us("ABBV", "AbbVie", "Healthcare"),
+  us("MRK", "Merck", "Healthcare"),
+  us("PFE", "Pfizer", "Healthcare"),
+  us("TMO", "Thermo Fisher", "Healthcare"),
+  us("ISRG", "Intuitive Surgical", "Healthcare"),
+  us("JPM", "JPMorgan", "Financials"),
+  us("V", "Visa", "Financials"),
+  us("MA", "Mastercard", "Financials"),
+  us("BAC", "Bank of America", "Financials"),
+  us("GS", "Goldman Sachs", "Financials"),
+  us("MS", "Morgan Stanley", "Financials"),
+  us("BLK", "BlackRock", "Financials"),
+  us("SCHW", "Charles Schwab", "Financials"),
+  us("AMZN", "Amazon", "Consumer"),
+  us("TSLA", "Tesla", "Consumer"),
+  us("HD", "Home Depot", "Consumer"),
+  us("MCD", "McDonald's", "Consumer"),
+  us("NKE", "Nike", "Consumer"),
+  us("SBUX", "Starbucks", "Consumer"),
+  us("COST", "Costco", "Consumer"),
+  us("WMT", "Walmart", "Consumer"),
+  us("PG", "Procter & Gamble", "Consumer"),
+  us("KO", "Coca-Cola", "Consumer"),
+  us("XOM", "Exxon Mobil", "Energy"),
+  us("CVX", "Chevron", "Energy"),
+  us("COP", "ConocoPhillips", "Energy"),
+  us("SLB", "Schlumberger", "Energy"),
+  us("EOG", "EOG Resources", "Energy"),
+  us("CAT", "Caterpillar", "Industrials"),
+  us("GE", "GE Aerospace", "Industrials"),
+  us("HON", "Honeywell", "Industrials"),
+  us("UPS", "UPS", "Industrials"),
+  us("BA", "Boeing", "Industrials"),
+  us("DE", "John Deere", "Industrials"),
+  us("RTX", "RTX", "Industrials"),
+  us("GOOGL", "Alphabet", "Communication"),
+  us("META", "Meta", "Communication"),
+  us("NFLX", "Netflix", "Communication"),
+  us("DIS", "Disney", "Communication"),
+  us("CMCSA", "Comcast", "Communication"),
+  us("TMUS", "T-Mobile", "Communication"),
+  us("NEE", "NextEra Energy", "Utilities"),
+  us("DUK", "Duke Energy", "Utilities"),
+  us("SO", "Southern Co", "Utilities"),
+  us("AEP", "American Electric", "Utilities"),
+  us("LIN", "Linde", "Materials"),
+  us("APD", "Air Products", "Materials"),
+  us("FCX", "Freeport-McMoRan", "Materials"),
+  us("NEM", "Newmont", "Materials"),
+  us("AMT", "American Tower", "Real Estate"),
+  us("PLD", "Prologis", "Real Estate"),
+  us("EQIX", "Equinix", "Real Estate"),
+  us("SPG", "Simon Property", "Real Estate"),
 ];
 
-/** Sector ETF proxies for segment benchmarking */
-export const SECTOR_ETFS: { symbol: string; sector: SectorId; name: string }[] =
-  [
-    { symbol: "XLK", sector: "Technology", name: "Technology Select" },
-    { symbol: "XLV", sector: "Healthcare", name: "Health Care Select" },
-    { symbol: "XLF", sector: "Financials", name: "Financial Select" },
-    { symbol: "XLY", sector: "Consumer", name: "Consumer Discretionary" },
-    { symbol: "XLE", sector: "Energy", name: "Energy Select" },
-    { symbol: "XLI", sector: "Industrials", name: "Industrial Select" },
-    { symbol: "XLC", sector: "Communication", name: "Communication Services" },
-    { symbol: "XLU", sector: "Utilities", name: "Utilities Select" },
-    { symbol: "XLB", sector: "Materials", name: "Materials Select" },
-    { symbol: "XLRE", sector: "Real Estate", name: "Real Estate Select" },
-  ];
+export const STOCK_UNIVERSE: StockMeta[] = [...US_STOCKS, ...INDIA_STOCKS];
 
-export const BENCHMARK = "SPY";
+export const BENCHMARK_US = "SPY";
+export const BENCHMARK_IN = "NIFTYBEES.NS";
+
+/** Sector ETF proxies — US Select Sector SPDRs + India Nippon/others where available */
+export const SECTOR_ETFS: {
+  symbol: string;
+  sector: SectorId;
+  name: string;
+  market: MarketId;
+}[] = [
+  { symbol: "XLK", sector: "Technology", name: "Technology Select", market: "US" },
+  { symbol: "XLV", sector: "Healthcare", name: "Health Care Select", market: "US" },
+  { symbol: "XLF", sector: "Financials", name: "Financial Select", market: "US" },
+  { symbol: "XLY", sector: "Consumer", name: "Consumer Discretionary", market: "US" },
+  { symbol: "XLE", sector: "Energy", name: "Energy Select", market: "US" },
+  { symbol: "XLI", sector: "Industrials", name: "Industrial Select", market: "US" },
+  { symbol: "XLC", sector: "Communication", name: "Communication Services", market: "US" },
+  { symbol: "XLU", sector: "Utilities", name: "Utilities Select", market: "US" },
+  { symbol: "XLB", sector: "Materials", name: "Materials Select", market: "US" },
+  { symbol: "XLRE", sector: "Real Estate", name: "Real Estate Select", market: "US" },
+  { symbol: "ITBEES.NS", sector: "Technology", name: "Nippon India IT ETF", market: "IN" },
+  { symbol: "PHARMABEES.NS", sector: "Healthcare", name: "Nippon India Pharma ETF", market: "IN" },
+  { symbol: "BANKBEES.NS", sector: "Financials", name: "Nippon India Bank ETF", market: "IN" },
+  { symbol: "CONSUMBEES.NS", sector: "Consumer", name: "Nippon India Consumption", market: "IN" },
+  { symbol: "PSUBNKBEES.NS", sector: "Financials", name: "Nippon India PSU Bank", market: "IN" },
+];
+
+export function yahooKey(meta: Pick<StockMeta, "yahooSymbol" | "symbol">): string {
+  return meta.yahooSymbol || meta.symbol;
+}

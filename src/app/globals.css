@@ -181,12 +181,18 @@ body::before {
   font-weight: 600;
 }
 
-.tabs {
+.filters {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.tabs,
+.market-tabs {
   display: flex;
   gap: 0.4rem;
   overflow-x: auto;
   padding: 0.35rem;
-  margin: 0.5rem 0 1.25rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.65);
@@ -194,7 +200,30 @@ body::before {
   scrollbar-width: none;
 }
 
-.tabs::-webkit-scrollbar {
+.market-tabs {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.sym strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mkt {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(12, 26, 34, 0.08);
+  color: #3a5160;
+  font-family: var(--font-body);
+}
+
+.tabs::-webkit-scrollbar,
+.market-tabs::-webkit-scrollbar {
   display: none;
 }
 

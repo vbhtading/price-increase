@@ -92,7 +92,10 @@ export function StockTable({
                 <tr key={row.symbol}>
                   <td>
                     <div className="sym">
-                      <strong>{row.symbol}</strong>
+                      <strong>
+                        {row.symbol}
+                        <span className="mkt">{row.market}</span>
+                      </strong>
                       <span>{row.name}</span>
                     </div>
                   </td>
